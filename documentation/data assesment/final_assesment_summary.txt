@@ -1,0 +1,120 @@
+OLIST E-COMMERCE DATASET
+INITIAL DATA ASSESSMENT
+
+1. OVERVIEW
+
+The Olist dataset consists of 9 CSV files covering customers, geolocation, orders, order items, payments, reviews, products, sellers and product category translations.
+
+The initial assessment focused on understanding the structure of each table, checking missing values and duplicate records, examining unique values and identifying potential primary keys.
+
+2. TABLE-WISE FINDINGS
+
+CUSTOMERS
+
+- Rows: 99,441
+- Columns: 5
+- Missing values: 0
+- Exact duplicate rows: 0
+- customer_id contains 99,441 unique values and is a primary key candidate.
+- customer_unique_id contains 96,096 unique values.
+
+GEOLOCATION
+
+- Rows: 1,000,163
+- Columns: 5
+- Missing values: 0
+- Exact duplicate rows: 261,831
+- No primary key was identified during the assessment.
+- ZIP code prefixes, coordinates and location names contain repeated values.
+- City-name variations such as 'sao paulo' and 'São Paulo' were observed.
+
+ORDER ITEMS
+
+- Rows: 112,650
+- Columns: 7
+- Missing values: 0
+- Exact duplicate rows: 0
+- The combination of order_id and order_item_id is a primary key candidate.
+- order_id alone is not unique.
+- Price and freight_value have a correlation of approximately 0.414.
+
+ORDER PAYMENTS
+
+- Rows: 103,886
+- Columns: 5
+- Missing values: 0
+- Exact duplicate rows: 0
+- The combination of order_id and payment_sequential is a primary key candidate.
+- order_id alone is not unique.
+
+ORDER REVIEWS
+
+- Rows: 99,224
+- Columns: 7
+- Missing values:
+  review_comment_title: 87,656
+  review_comment_message: 58,247
+- Exact duplicate rows: 0
+- review_id contains repeated values.
+- The combination of review_id and order_id is unique.
+- Review scores range from 1 to 5, with an average of approximately 4.09.
+
+ORDERS
+
+- Rows: 99,441
+- Columns: 8
+- Missing values:
+  order_approved_at: 160
+  order_delivered_carrier_date: 1,783
+  order_delivered_customer_date: 2,965
+- Exact duplicate rows: 0
+- order_id is unique and is a primary key candidate.
+- The table contains 8 distinct order statuses.
+- All five timestamp columns were stored as strings during the initial inspection.
+
+PRODUCTS
+
+- Rows: 32,951
+- Columns: 9
+- Missing values:
+  product_category_name: 610
+  product_name_lenght: 610
+  product_description_lenght: 610
+  product_photos_qty: 610
+  product_weight_g: 2
+  product_length_cm: 2
+  product_height_cm: 2
+  product_width_cm: 2
+- Exact duplicate rows: 0
+- product_id is unique and is a primary key candidate.
+- Four products have a recorded product_weight_g value of zero.
+
+SELLERS
+
+- Rows: 3,095
+- Columns: 4
+- Missing values: 0
+- Exact duplicate rows: 0
+- seller_id is unique and is a primary key candidate.
+- Location columns contain repeated values.
+
+PRODUCT CATEGORY TRANSLATION
+
+- Rows: 71
+- Columns: 2
+- Missing values: 0
+- Exact duplicate rows: 0
+- Both columns contain 71 unique values.
+- product_category_name is a primary key candidate.
+- The table maps Portuguese category names to their English translations.
+
+3. OVERALL OBSERVATIONS
+
+- The geolocation table contains a considerable number of exact duplicate rows.
+- Missing values are mainly concentrated in orders, order_reviews and products.
+- Most tables have identifiable primary key candidates.
+- Geolocation does not have an obvious primary key based on the checks performed.
+- Timestamp columns in the orders table are stored as strings.
+- Four products have a recorded weight of zero.
+- The remaining tables have relatively straightforward structures based on the initial checks.
+
