@@ -1,0 +1,323 @@
+OLIST E-COMMERCE DATASET — ALL-TABLE CLEANING SUMMARY
+=====================================================
+
+PROJECT SCOPE
+-------------
+This document summarizes the assessment and cleaning work discussed for all
+9 Olist CSV tables:
+
+1. customers
+2. geolocation
+3. order_items
+4. order_payments
+5. order_reviews
+6. orders
+7. products
+8. sellers
+9. product_category_name_translation
+
+IMPORTANT STATUS NOTE
+---------------------
+The tables were assessed, but assessment is not the same as applying a
+cleaning operation. This summary distinguishes:
+- Verified observations: checks/results reported during the project.
+- Cleaning performed: transformations the user reported executing.
+- Pending/unconfirmed: decisions or operations not confirmed as completed.
+
+Do not interpret a table with zero missing values as automatically
+business-clean or fully validated.
+
+
+1. CUSTOMERS
+------------
+Reported shape: 99,441 rows × 5 columns.
+
+Assessment:
+- No missing values reported.
+- No exact duplicate rows reported.
+- customer_id is unique.
+- customer_unique_id is not unique; it identifies a customer across
+  multiple customer records and should not be treated as a row-level PK.
+
+Cleaning performed:
+- No specific value-cleaning operation was confirmed in the available
+  project notes.
+
+Key notes:
+- customer_id is the row-level primary-key candidate.
+- ZIP-prefix fields are identifiers/geographic codes, not quantities.
+  Keep them as strings when importing/cleaning to preserve leading zeros.
+- Conversion of the customers ZIP-prefix column to string was not
+  confirmed in the available notes.
+
+
+2. GEOLOCATION
+--------------
+Reported shape: 1,000,163 rows × 5 columns.
+
+Assessment:
+- No missing values reported.
+- 261,831 exact duplicate rows were found.
+- ZIP prefix is not a primary key.
+- The same ZIP/city/state combinations can have multiple coordinate
+  records.
+
+Cleaning performed:
+- No final deduplication operation or rule was confirmed.
+
+Pending decision:
+- Decide whether exact duplicate rows should be removed.
+- Do not deduplicate only by ZIP prefix or ZIP/city/state without
+  examining the coordinate variation and deciding the intended
+  granularity.
+- If removing exact duplicate rows, preserve the original file and
+  document the rule.
+
+Key note:
+- Geolocation is a many-records-per-ZIP reference table, not a simple
+  one-row-per-ZIP table.
+
+
+3. ORDER_ITEMS
+--------------
+Reported shape: 112,650 rows × 7 columns.
+
+Assessment:
+- No missing values reported.
+- No exact duplicate rows reported.
+- Composite key (order_id, order_item_id) was found to be unique.
+
+Cleaning performed:
+- shipping_limit_date was converted to datetime.
+
+Key notes:
+- Use (order_id, order_item_id) as the composite primary-key candidate.
+- order_id links order items to orders.
+- product_id and seller_id link to products and sellers respectively.
+- No other value-cleaning operation was confirmed.
+
+
+4. ORDER_PAYMENTS
+-----------------
+Reported shape: 103,886 rows × 5 columns.
+
+Assessment:
+- No missing values reported.
+- No exact duplicate rows reported.
+- Composite key (order_id, payment_sequential) was found to be unique.
+
+Cleaning performed:
+- No specific dtype/value transformation was confirmed in the available
+  project notes.
+
+Key notes:
+- Use (order_id, payment_sequential) as the composite primary-key
+  candidate.
+- payment_sequential identifies the sequence of payment records for an
+  order. It is not the number of installments.
+- payment_installments is a separate field.
+
+
+5. ORDER_REVIEWS
+----------------
+Reported shape: 99,224 rows × 7 columns.
+
+Assessment:
+- review_id is not unique by itself.
+- order_id is not unique by itself.
+- Composite key (review_id, order_id) was found to be unique.
+- Missing review text was present:
+  - review_comment_title: 87,656 missing values
+  - review_comment_message: 58,247 missing values
+
+Cleaning performed:
+- Missing review_comment_title values were replaced with "title N/A".
+- Missing review_comment_message values were replaced with "comment N/A".
+- Date columns were converted to datetime.
+
+Key notes:
+- The text placeholders were intentional and should be documented as
+  placeholders, not as original customer feedback.
+- Use (review_id, order_id) as the composite-key candidate based on the
+  checks performed.
+
+
+6. ORDERS
+---------
+Reported shape: 99,441 rows × 8 columns.
+
+Assessment:
+- order_id is unique.
+- Missing values were present in date/timestamp columns.
+
+Cleaning performed:
+- All order date/timestamp columns were converted using pandas
+  pd.to_datetime().
+- Missing dates were retained as NaT rather than filled with invented
+  timestamps.
+
+Key notes:
+- order_id is the primary-key candidate.
+- Retaining NaT preserves the fact that the source timestamp is unknown.
+- Date-related analysis must account for these missing timestamps.
+
+
+7. PRODUCTS
+-----------
+Reported shape: 32,951 rows × 9 columns.
+
+Assessment:
+- product_id is unique and non-null.
+- No exact duplicate rows.
+- 610 rows had all four of these fields missing together:
+  product_category_name, product_name_lenght,
+  product_description_lenght, product_photos_qty.
+- Four product_weight_g values were zero; all four belonged to
+  cama_mesa_banho.
+- One bebes product had all four physical measurement fields missing.
+- One product row had only product_id populated.
+
+Cleaning performed / decisions documented:
+A. product_category_name
+   - 610 missing category values were replaced with "N/A".
+
+B. Descriptive attributes
+   - The 610 missing values in product_name_lenght,
+     product_description_lenght and product_photos_qty were retained.
+   - Their true values could not be reliably inferred.
+
+C. Four zero product weights
+   - All four zero weights in cama_mesa_banho were replaced using the
+     median weight for that category, calculated after excluding zero
+     values.
+
+D. One bebes product with missing physical measurements
+   - Product ID: 09ff539a621711667c43eba6a3bd8466
+   - The missing weight, length, height and width were filled using
+     bebes category medians:
+       weight: 850 g
+       length: 33 cm
+       height: 16 cm
+       width: 25 cm
+
+E. One almost entirely incomplete product
+   - Product ID: 5eb564652db742ff8f28759cd8d2652a
+   - All attributes except product_id were missing.
+   - This product ID appeared in 16 order_items records.
+   - The row was retained, and its missing attributes were not fabricated
+     or imputed because no reliable recovery source was available.
+
+Final missing-value counts observed after the documented cleaning:
+- product_id: 0
+- product_category_name: 0
+- product_name_lenght: 610
+- product_description_lenght: 610
+- product_photos_qty: 610
+- product_weight_g: 1
+- product_length_cm: 1
+- product_height_cm: 1
+- product_width_cm: 1
+
+The one remaining missing physical measurement value in each column
+belongs to the same almost entirely incomplete product row.
+
+Execution/export status:
+- The corrected notebook cleaning logic was prepared.
+- At the time of the last notebook review, outputs had been cleared and
+  the notebook had not yet been executed end-to-end.
+- The cleaned CSV export had not yet been confirmed.
+- Run all cells, validate the final counts and row count, then export to:
+  datasets/processed/products_cleaned.csv
+
+
+8. SELLERS
+----------
+Reported shape: 3,095 rows × 4 columns.
+
+Assessment:
+- No missing values reported.
+- No exact duplicate rows reported.
+
+Cleaning performed:
+- seller_zip_code_prefix was converted from int64 to string.
+- The conversion was executed and verified as string dtype.
+
+Key notes:
+- ZIP prefixes are identifiers/geographic codes, so string dtype is
+  appropriate.
+- seller_id is the primary-key candidate; uniqueness and non-null status
+  should be verified in the final validation.
+
+
+9. PRODUCT_CATEGORY_NAME_TRANSLATION
+------------------------------------
+Reported shape: 71 rows × 2 columns.
+
+Assessment:
+- No missing values reported.
+- No exact duplicate rows reported.
+- product_category_name was unique in the translation table.
+
+Cleaning performed:
+- No specific value transformation was confirmed in the available
+  project notes.
+
+Key notes:
+- This table maps Portuguese product category names to English names.
+- product_category_name is the category lookup/join field.
+- Preserve the source category value in products; use this table for
+  translation rather than overwriting source labels without a reason.
+
+
+CROSS-TABLE KEY / RELATIONSHIP CHECKLIST
+----------------------------------------
+The following key candidates were identified during assessment:
+
+- customers:
+    customer_id
+- orders:
+    order_id
+- order_items:
+    (order_id, order_item_id)
+- order_payments:
+    (order_id, payment_sequential)
+- order_reviews:
+    (review_id, order_id)
+- products:
+    product_id
+- sellers:
+    seller_id (verify uniqueness and non-null status)
+- geolocation:
+    ZIP prefix is NOT a primary key
+- product_category_name_translation:
+    product_category_name
+
+Likely relationships to validate in SQL:
+- orders.customer_id -> customers.customer_id
+- order_items.order_id -> orders.order_id
+- order_items.product_id -> products.product_id
+- order_items.seller_id -> sellers.seller_id
+- order_payments.order_id -> orders.order_id
+- order_reviews.order_id -> orders.order_id
+- products.product_category_name -> product_category_name_translation.product_category_name
+
+Geolocation joins require care because multiple coordinate rows can exist
+for a ZIP prefix.
+
+
+PENDING / NOT CONFIRMED COMPLETE
+--------------------------------
+1. Geolocation exact-duplicate decision and final deduplication, if any.
+2. Confirm whether customers ZIP-prefix dtype was converted to string.
+3. Verify seller_id uniqueness and non-null status explicitly.
+4. Run the corrected products notebook from top to bottom.
+5. Export and verify products_cleaned.csv.
+6. Perform final primary-key and foreign-key validation across all tables.
+7. Confirm all cleaned CSVs are exported to the processed-data folder.
+
+FINAL PROJECT NOTE
+------------------
+The objective of cleaning is not to force every missing-value count to
+zero. Keep unknown values unknown when there is no reliable basis for
+replacing them. Preserve original CSVs, work on copies, document every
+transformation, and validate keys and relationships before SQL analysis.
