@@ -14,7 +14,7 @@ IGNORE 1 ROWS
     geolocation_state
 );
 
-SELECT COUNT(*) AS total_rows FROM olist_database.geolocation; #720370
+SELECT COUNT(*) AS total_rows FROM olist_database.geolocation; # 720370
 
 
 SELECT * FROM olist_database.geolocation;
