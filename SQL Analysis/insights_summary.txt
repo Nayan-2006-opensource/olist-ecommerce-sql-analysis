@@ -1,0 +1,57 @@
+A. Sales and Revenue
+
+Q1. Platform totals The platform delivered 96,478 orders to 93,358 unique customers through 2,970 sellers, for about 15.42 million in revenue.
+
+Q2. Order status 97% of orders (96,478 of 99,441) were delivered. The next largest group is 1,107 orders still marked "shipped". Cancelled (625) and unavailable (609) orders are very small.
+
+Q3. Orders per month Orders grew through 2017 and peaked in November 2017 at 7,544, which fits Black Friday. In 2018 they stayed flat at about 6,000 to 7,000 a month. Late 2016 and Sep to Oct 2018 are incomplete, so do not read them as a drop.
+
+Q4. Revenue per year Delivered revenue was 46.7 thousand in 2016, 6.92 million in 2017 and 8.45 million in 2018. The 2018 data stops around August, so it earned more in about 8 months than 2017 did in 12.
+
+Q5. Orders by customer state Demand is concentrated. São Paulo alone has 42% of all orders (41,746), and SP, RJ and MG together have about 67%.
+
+Q6. Payment types Credit cards carry 78% of payment value and 77% of orders. Boleto is second at 18% of value. Some orders use two payment types, so the order counts add up to more than the number of orders.
+
+Q7. Review scores 57.8% of reviews are 5 stars and 77% are 4 or 5 stars. But 11.5% are 1 star, which is far more than the 2-star share (3.2%), so unhappy customers tend to give the lowest score.
+
+B. Products and Sellers
+
+Q8. Top categories by revenue Health & beauty (9.2% of revenue), watches & gifts (8.2%) and bed, bath & table (7.9%) lead. The top 5 categories bring in 39% and the top 10 bring in 62%.
+
+Q9. Top sellers by revenue Revenue is spread across sellers. The top seller earns only 1.6% of revenue (247,007), and the top 10 sellers earn 12.9%. The platform does not depend on a single seller.
+
+Q10. Average price and freight per category pcs has the highest average price (1,098) but freight is only about 4% of it. Cheap categories such as flores (average price 34, freight 15) pay about 44% of the price in freight, so shipping hurts low-priced items most.
+
+Q11. Lowest review score by category Among categories with at least 100 reviews, office furniture has the lowest average score (3.62), followed by men's fashion (3.70) and audio (3.83). The platform average is about 4.09. Bulky items may suffer from late or damaged deliveries.
+
+Q12. Sellers with the most late deliveries The top seller by late orders has 172 late deliveries, but out of 1,772 orders that is only 9.7%. Large sellers lead the count because they ship more, so a late-delivery rate would be a useful next step.
+
+C. Delivery
+
+Q13. Late deliveries 6.77% of delivered orders (6,534) arrived after the estimated date, so about 93% arrived on time or early.
+
+Q14. Delivery time by state The average delivery takes 12.5 days. São Paulo is fastest at 8.7 days, and remote northern states are slowest: Roraima 29.3, Amapá 27.2 and Amazonas 26.4 days.
+
+Q15. Late vs on-time reviews On-time orders average 4.29 stars, and late orders average 2.27, a drop of about 2 points. Late delivery is the strongest driver of bad reviews found in this project.
+
+Q16. Cancelled or unavailable Only 1.24% of orders (1,234) were cancelled or unavailable, so order failure is rare.
+
+D. Customers
+
+Q17. Repeat customers Only 3.12% of customers (2,997 of 96,096) placed more than one order. Retention is very low, so repeat buying is the biggest growth opportunity.
+
+Q18. Average order value The average delivered order is worth 159.83, but the median is 105.28. A few large orders pull the average up, so a typical customer spends closer to 105.
+
+Q19. Top customers The biggest customer spent 13,664, but the top 10 customers together make up only 0.45% of revenue. Revenue comes from many small buyers, not a few big ones.
+
+Q20. Installments and order value For credit-card payments, order value rises with the number of installments: about 96 for single payments and 358 for 11 or more. About a third of credit-card orders are paid in one installment, and the average is 3.5.
+
+E. Advanced
+
+Q21. Monthly revenue growth Ignore the 2016 percentages, because the base is tiny. In 2017 revenue grew from 127k in January to 751k in October, then jumped 53.6% in November (Black Friday) and fell 26.9% in December. In 2018 it stayed between 1.0 and 1.13 million with growth close to zero, so growth has stalled.
+
+Q22. Top 3 categories per customer state Categories differ by state. In São Paulo the top 3 are bed, bath & table (549k), health & beauty (510k) and watches & gifts (449k). In Rio de Janeiro, watches & gifts is first. Small states such as Acre have very small revenue, so their "top category" matters less.
+
+Q23. Running revenue Cumulative revenue crosses 6.1 million by November 2017 and reaches 15.42 million by August 2018, matching the platform total.
+
+Q24. Customer spend groups The top 25% of customers spend about 393 on average, against 44 for the bottom 25%, roughly 9 times more. The top group brings in about 59% of total revenue.
