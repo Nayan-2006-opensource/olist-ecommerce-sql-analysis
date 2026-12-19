@@ -1,6 +1,6 @@
 # Olist E-commerce SQL Analysis
 
-End-to-end analysis of the Brazilian Olist e-commerce dataset: data assessment and cleaning in Python, a relational database in MySQL, and business questions answered with SQL.
+End-to-end analysis of the Brazilian Olist e-commerce dataset: data assessment and cleaning in Python, a relational database in MySQL, and 24 business questions answered with SQL.
 
 ## Project Goal
 
@@ -25,14 +25,15 @@ Understand how the marketplace performs across sales, products, sellers, custome
 ## Tools
 
 - **Python** (pandas, Jupyter Notebook): assessment and cleaning
-- **MySQL**: database design and analysis queries
+- **MySQL**: database design and analysis
+- **SQL concepts used:** multi-table joins, aggregation, subqueries, `CASE WHEN`, date functions, window functions (`LAG`, `DENSE_RANK`, `NTILE`, running totals)
 
 ## Workflow
 
-1. **Data assessment:** checked every table for missing values, duplicates, wrong data types and invalid values. Findings are in `documentation/data assesment/`.
-2. **Data cleaning:** fixed the issues found and saved clean files to `datasets/cleaned_datasets/`. Steps are in `documentation/data cleaning/`.
-3. **Database setup:** created the tables, loaded the cleaned CSVs, then added primary and foreign keys. Scripts are in `SQL Analysis/`.
-4. **Analysis:** SQL queries for business questions (in progress).
+1. **Data assessment:** checked every table for missing values, duplicates, wrong data types and invalid values.
+2. **Data cleaning:** fixed the issues found and saved clean files to `datasets/cleaned_datasets/`.
+3. **Database setup:** created the tables, loaded the cleaned CSVs, then added primary and foreign keys.
+4. **Analysis:** 24 SQL queries on sales, products, sellers, delivery and customers.
 
 ### Key cleaning decisions
 
@@ -65,6 +66,87 @@ Primary keys:
 - `order_reviews (order_id, review_id)`
 - `product_category_name_translation (product_category_name)`
 
+Foreign keys link `orders` to `customers`, and `order_items`, `order_payments` and `order_reviews` to `orders`. `order_items` also links to `products` and `sellers`.
+
+## Metric Definitions
+
+These rules are used consistently in every query.
+
+| Term | Definition |
+|---|---|
+| Revenue | `price + freight_value` from `order_items`, for delivered orders. Payment questions use `payment_value`. |
+| Customer | `customer_unique_id` (the real person). `customer_id` is created per order, so it is not used for counting customers. |
+| Late delivery | Delivery date is after the estimated delivery date (compared by date). |
+| Delivery questions | Only delivered orders with a delivery date. |
+
+## Key Insights
+
+1. **Late delivery hurts reviews the most.** On-time orders average 4.29 stars and late orders 2.27, a drop of about 2 points.
+2. **Growth has stalled.** Revenue rose through 2017 and peaked in Nov 2017 (Black Friday), then stayed flat at about 1.0 to 1.13 million a month in 2018.
+3. **Orders are concentrated in São Paulo,** which has 42% of all orders and the fastest delivery (8.7 days). Northern states wait about 3 times longer (Roraima 29.3 days).
+4. **Customer retention is very low.** Only 3.12% of customers ordered more than once.
+5. **A quarter of customers bring most of the revenue.** The top 25% by spend generate about 59% of revenue and spend about 9 times more than the bottom 25%.
+
+## Query-wise Insights
+
+### A. Sales and Revenue
+
+**Q1. Platform totals:** 96,478 delivered orders, 93,358 unique customers, 2,970 sellers and about 15.42 million in revenue.
+
+**Q2. Order status:** 97% of orders were delivered. 1,107 orders are still marked "shipped", and cancelled (625) and unavailable (609) orders are very few.
+
+**Q3. Orders per month:** Orders grew through 2017 and peaked in Nov 2017 at 7,544. In 2018 they stayed at about 6,000 to 7,000 a month. Late 2016 and Sep to Oct 2018 are incomplete months.
+
+**Q4. Revenue per year:** 46.7 thousand in 2016, 6.92 million in 2017 and 8.45 million in 2018. The 2018 data ends around August, so it earned more in about 8 months than 2017 did in 12.
+
+**Q5. Orders by state:** São Paulo has 42% of orders (41,746), and SP, RJ and MG together have about 67%.
+
+**Q6. Payment types:** Credit cards carry 78% of payment value and boleto 18%. Some orders use two payment types, so order counts add up to more than the number of orders.
+
+**Q7. Review scores:** 57.8% of reviews are 5 stars and 77% are 4 or 5 stars. 1-star reviews (11.5%) are much more common than 2-star reviews (3.2%).
+
+### B. Products and Sellers
+
+**Q8. Top categories:** Health & beauty (9.2% of revenue), watches & gifts (8.2%) and bed, bath & table (7.9%) lead. The top 10 categories bring in 62%.
+
+**Q9. Top sellers:** The top seller earns only 1.6% of revenue (247,007) and the top 10 sellers 12.9%, so the platform does not depend on one seller.
+
+**Q10. Price and freight by category:** `pcs` has the highest average price (1,098) with freight at about 4% of it. In cheap categories such as `flores`, freight is about 44% of the price.
+
+**Q11. Lowest review by category:** Among categories with at least 100 reviews, office furniture has the lowest average (3.62), then men's fashion (3.70) and audio (3.83), against a platform average of about 4.09.
+
+**Q12. Sellers with most late deliveries:** The top seller has 172 late orders out of 1,772 (9.7%). Big sellers lead the count because they ship more, so a late-delivery rate is a useful next step.
+
+### C. Delivery
+
+**Q13. Late deliveries:** 6.77% of delivered orders (6,534) arrived late, so about 93% arrived on time or early.
+
+**Q14. Delivery time by state:** The average is 12.5 days. São Paulo is fastest (8.7 days) and Roraima (29.3), Amapá (27.2) and Amazonas (26.4) are slowest.
+
+**Q15. Late vs on-time reviews:** On-time orders average 4.29 stars and late orders 2.27.
+
+**Q16. Cancelled or unavailable:** Only 1.24% of orders (1,234), so order failure is rare.
+
+### D. Customers
+
+**Q17. Repeat customers:** Only 3.12% of customers (2,997 of 96,096) ordered more than once.
+
+**Q18. Average order value:** 159.83 on average, but the median is 105.28, because a few large orders pull the average up.
+
+**Q19. Top customers:** The biggest customer spent 13,664, but the top 10 customers make up only 0.45% of revenue.
+
+**Q20. Installments and order value:** For credit-card payments, order value rises with installments, from about 96 for a single payment to 358 for 11 or more. About a third of orders are paid in one installment.
+
+### E. Advanced Analysis
+
+**Q21. Monthly revenue growth:** Revenue grew from 127k in Jan 2017 to 751k in Oct 2017, jumped 53.6% in Nov 2017 and fell 26.9% in Dec. In 2018 growth is close to zero. The 2016 percentages are meaningless because of the tiny base.
+
+**Q22. Top 3 categories per customer state:** In São Paulo the top 3 are bed, bath & table, health & beauty and watches & gifts. In Rio de Janeiro, watches & gifts is first. Small states have very small revenue.
+
+**Q23. Running revenue:** Cumulative revenue passes 6.1 million by Nov 2017 and reaches 15.42 million by Aug 2018.
+
+**Q24. Customer spend groups:** The four groups (by `NTILE`) average 393, 141, 84 and 44 in spend. The top group brings in about 59% of revenue.
+
 ## Repository Structure
 
 ```
@@ -72,36 +154,19 @@ datasets/
   originals/            raw Olist CSV files
   cleaned_datasets/     cleaned CSV files
 documentation/
-  data assesment/       assessment notebooks + summary
+  data assessment/      assessment notebooks + summary
   data cleaning/        cleaning notebooks + summary
-SQL Analysis/
-  creating_tables.sql
-  Importing Tables data/   load scripts, primary keys, foreign keys
+SQL Analysis/           table creation, import scripts, keys, analysis queries
 ```
 
 ## How to Run
 
-1. Run the notebooks in `documentation/data cleaning/` (or use the files already in `cleaned_datasets/`).
+1. Run the cleaning notebooks (or use the files already in `cleaned_datasets/`).
 2. In MySQL, enable local file loading: `SET GLOBAL local_infile = 1;`
-3. Run `SQL Analysis/creating_tables.sql`.
-4. Run the import scripts in `SQL Analysis/Importing Tables data/`. Change the file paths to match your machine.
-5. Run `primary_keyies.sql`, then `foriegn_keyies.sql`.
-6. Check each table with `SELECT COUNT(*) FROM table_name;` against the row counts above.
-
-## Business Questions Answered
-
-Queries and results will be added here, grouped as:
-
-- Sales and revenue trends
-- Product and category performance
-- Seller performance
-- Delivery performance
-- Customer behaviour (repeat customers, RFM)
-- Advanced analysis (window functions, CTEs)
-
-## Key Insights
-
-_To be added after the analysis queries are complete._
+3. Create the tables, then run the import scripts. Change the file paths to match your machine.
+4. Run the primary key script, then the foreign key script.
+5. Check each table with `SELECT COUNT(*) FROM table_name;` against the row counts above.
+6. Run the analysis queries.
 
 ## Author
 
