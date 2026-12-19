@@ -47,6 +47,14 @@ ON t2.product_id=t3.product_id
 GROUP BY t3.product_category_name
 ORDER BY avg_review ASC;
 
+# q5  top 10 sellers have the highest no of late deliveries?
+SELECT t2.seller_id,COUNT( DISTINCT t1.order_id) AS late_deliveries_count FROM olist_database.orders  t1
+INNER JOIN olist_database.order_items t2
+ON t1.order_id=t2.order_id
+WHERE DATE(order_delivered_customer_date)>DATE(order_estimated_delivery_date)
+GROUP BY t2.seller_id
+ORDER BY late_deliveries_count DESC
+LIMIT 10;
 
 
 
