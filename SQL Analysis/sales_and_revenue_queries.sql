@@ -41,6 +41,33 @@ ORDER BY frequency DESC;
 
 
 
+# q6 How many orders were placed in each month of each year?
+SELECT MONTHNAME(order_purchase_timestamp) AS month_name ,
+YEAR(order_purchase_timestamp) AS year_name,
+COUNT(order_id) AS total_orders
+FROM olist_database.orders
+GROUP BY MONTHNAME(order_purchase_timestamp),YEAR(order_purchase_timestamp)
+ORDER BY year_name DESC,month_name ASC,total_orders DESC;
+
+
+
+# q7 What was the total revenue in each year?
+SELECT YEAR(t2.order_purchase_timestamp) AS year_name,SUM(t1.price+t1.freight_value) AS total_revenue
+FROM olist_database.order_items t1
+INNER JOIN olist_database.orders t2
+ON t1.order_id=t2.order_id
+WHERE t2.order_status='delivered'
+GROUP BY YEAR(t2.order_purchase_timestamp)
+ORDER BY total_revenue DESC;
+
+
+
+
+
+
+
+
+
 
 
 
