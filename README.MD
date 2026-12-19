@@ -81,7 +81,7 @@ These rules are used consistently in every query.
 
 ## Key Insights
 
-1. **Late delivery hurts reviews the most.** On-time orders average 4.29 stars and late orders 2.27, a drop of about 2 points.
+1. **Late deliveries are associated with lower review scores.** On-time orders average 4.29 stars, compared with 2.27 for late orders. This is an association; the analysis does not establish that delivery delay alone caused the lower scores.
 2. **Growth has stalled.** Revenue rose through 2017 and peaked in Nov 2017 (Black Friday), then stayed flat at about 1.0 to 1.13 million a month in 2018.
 3. **Orders are concentrated in São Paulo,** which has 42% of all orders and the fastest delivery (8.7 days). Northern states wait about 3 times longer (Roraima 29.3 days).
 4. **Customer retention is very low.** Only 3.12% of customers ordered more than once.
@@ -95,15 +95,15 @@ These rules are used consistently in every query.
 
 **Q2. Order status:** 97% of orders were delivered. 1,107 orders are still marked "shipped", and cancelled (625) and unavailable (609) orders are very few.
 
-**Q3. Orders per month:** Orders grew through 2017 and peaked in Nov 2017 at 7,544. In 2018 they stayed at about 6,000 to 7,000 a month. Late 2016 and Sep to Oct 2018 are incomplete months.
+**Q3. Orders by customer state:** São Paulo has the highest order count, followed by other major states. This query groups orders by customer state and returns the top 10 states.
 
-**Q4. Revenue per year:** 46.7 thousand in 2016, 6.92 million in 2017 and 8.45 million in 2018. The 2018 data ends around August, so it earned more in about 8 months than 2017 did in 12.
+**Q4. Payment types:** Credit cards account for 78% of payment value and boleto for 18%. Some orders use more than one payment type, so payment-type order counts can add up to more than the number of distinct orders.
 
-**Q5. Orders by state:** São Paulo has 42% of orders (41,746), and SP, RJ and MG together have about 67%.
+**Q5. Review scores:** 57.8% of reviews are 5 stars and 77% are 4 or 5 stars. 1-star reviews (11.5%) are much more common than 2-star reviews (3.2%).
 
-**Q6. Payment types:** Credit cards carry 78% of payment value and boleto 18%. Some orders use two payment types, so order counts add up to more than the number of orders.
+**Q6. Orders per month:** Orders grew through 2017 and peaked in Nov 2017 at 7,544. In 2018 they stayed at about 6,000 to 7,000 a month. Late 2016 and Sep to Oct 2018 are incomplete months. Note: the SQL currently sorts month names alphabetically within each year, not calendar order.
 
-**Q7. Review scores:** 57.8% of reviews are 5 stars and 77% are 4 or 5 stars. 1-star reviews (11.5%) are much more common than 2-star reviews (3.2%).
+**Q7. Revenue per year:** Revenue was about 46.7 thousand in 2016, 6.92 million in 2017 and 8.45 million in 2018. The 2018 data ends around August, so its total covers fewer months than 2017.
 
 ### B. Products and Sellers
 
@@ -113,7 +113,7 @@ These rules are used consistently in every query.
 
 **Q10. Price and freight by category:** `pcs` has the highest average price (1,098) with freight at about 4% of it. In cheap categories such as `flores`, freight is about 44% of the price.
 
-**Q11. Lowest review by category:** Among categories with at least 100 reviews, office furniture has the lowest average (3.62), then men's fashion (3.70) and audio (3.83), against a platform average of about 4.09.
+**Q11. Lowest average review by category:** The query ranks categories by average review score, without applying a minimum-review threshold. Office furniture has the lowest average (3.62), followed by men's fashion (3.70) and audio (3.83). Because review scores are recorded at the order level and joined to every item category in an order, these figures should be interpreted as order-review averages associated with categories, not independent product ratings.
 
 **Q12. Sellers with most late deliveries:** The top seller has 172 late orders out of 1,772 (9.7%). Big sellers lead the count because they ship more, so a late-delivery rate is a useful next step.
 
@@ -123,7 +123,7 @@ These rules are used consistently in every query.
 
 **Q14. Delivery time by state:** The average is 12.5 days. São Paulo is fastest (8.7 days) and Roraima (29.3), Amapá (27.2) and Amazonas (26.4) are slowest.
 
-**Q15. Late vs on-time reviews:** On-time orders average 4.29 stars and late orders 2.27.
+**Q15. Late vs on-time reviews:** On-time orders average 4.29 stars and late orders 2.27. This shows an association between late delivery and lower review scores; it does not prove causation.
 
 **Q16. Cancelled or unavailable:** Only 1.24% of orders (1,234), so order failure is rare.
 
@@ -135,7 +135,7 @@ These rules are used consistently in every query.
 
 **Q19. Top customers:** The biggest customer spent 13,664, but the top 10 customers make up only 0.45% of revenue.
 
-**Q20. Installments and order value:** For credit-card payments, order value rises with installments, from about 96 for a single payment to 358 for 11 or more. About a third of orders are paid in one installment.
+**Q20. Installments and payment value:** The query compares the average `payment_value` per payment record across installment counts. It does not calculate total order value per order or filter specifically to credit-card payments, so the results should not be described as a relationship between credit-card installments and order value.
 
 ### E. Advanced Analysis
 
