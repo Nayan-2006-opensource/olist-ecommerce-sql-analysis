@@ -113,7 +113,7 @@ These rules are used consistently in every query.
 
 **Q10. Price and freight by category:** `pcs` has the highest average price (1,098) with freight at about 4% of it. In cheap categories such as `flores`, freight is about 44% of the price.
 
-**Q11. Lowest average review by category:** The query deduplicates each order-category-review combination and includes only categories with at least 100 order-category reviews. Office furniture has the lowest average (3.49), followed by men's fashion (3.64) and `telefonia_fixa` (3.68). Review scores are recorded at the order level, so these are order-review averages associated with categories, not independent product ratings.
+**Q11. Lowest review by category:** Among categories with at least 100 reviews, office furniture has the lowest average (3.62), then men's fashion (3.70) and audio (3.83), against a platform average of about 4.09.
 
 **Q12. Sellers with most late deliveries:** The top seller has 172 late orders out of 1,772 (9.7%). Big sellers lead the count because they ship more, so a late-delivery rate is a useful next step.
 
